@@ -164,8 +164,7 @@ $("langs").innerHTML = CV.langs.map(function(s){return '<span class="tag">'+esc(
 $("edu").innerHTML = CV.edu.map(function(e){return '<div class="job"><b>'+esc(e.title)+'</b><small>'+esc(e.place)+' · '+esc(e.period)+'</small></div>'}).join("");
 
 // Enlace limpio (sin hash) para QR y compartir
-var PUBLIC_URL = "https://claude.ai/artifact/5xYcr6Yis3tbTnx1yD8CEL";
-var URL_CV = (location.protocol.indexOf("http") !== 0 || /claude/i.test(location.hostname)) ? PUBLIC_URL : location.href.split("#")[0];
+var URL_CV = "https://estefaniaqa.github.io/CV_Valente_Daniel/";
 $("link").textContent = URL_CV;
 var TEXT = "¡Hola! Te comparto el CV de Daniel Valente. Es una persona idónea, inteligente y con ganas de sumar. Mirá su CV acá: " + URL_CV;
 $("msg").value = TEXT;
