@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CV de Daniel Valente</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e6ebf2;--card:#f3f5f8;--ink:#14213d;--muted:#5b677a;--a:#2563eb;--b:#1e40af;--c:#64748b;--h:#1e40af;--line:#c9d3e0;--chip:#dbe6f7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f172a;--card:#1e293b;--ink:#e8eefc;--muted:#94a3b8;--h:#93c5fd;--line:#334155;--chip:#1e3a8a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--ink:#e8eefc;--muted:#94a3b8;--h:#93c5fd;--line:#334155;--chip:#1e3a8a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:24px;padding:28px 22px;text-align:center;position:relative;overflow:hidden}
+.avatar{width:92px;height:92px;border-radius:50%;background:#fff;color:var(--b);display:grid;place-items:center;font-size:34px;font-weight:800;margin:0 auto 10px;animation:bob 3s ease-in-out infinite;box-shadow:0 8px 24px #0003}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.wave{display:inline-block;animation:wave 1.6s infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+h1{margin:4px 0 2px;font-size:28px}
+.sub{opacity:.92;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:#ffffff2e;border-radius:999px;padding:4px 12px;font-size:13px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tab{flex:1;text-align:center;padding:12px 4px;font-size:15px;border-radius:14px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.tab.on{border-color:var(--b);background:var(--chip)}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:20px;padding:20px;margin-bottom:14px}
+section .card:nth-child(even){background:var(--chip)}
+.card h2{margin:0 0 10px;font-size:18px;color:var(--h)}
+.job{border-left:4px solid var(--c);padding-left:12px;margin:12px 0}
+.job b{display:block}.job small{color:var(--muted)}
+.tag{display:inline-block;background:var(--chip);border-radius:10px;padding:4px 10px;margin:3px;font-size:14px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:var(--b);text-decoration:none;display:inline-block;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.a{background:var(--a)}.btn.c{background:var(--c)}.btn.g{background:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#qr{background:#fff;padding:14px;border-radius:18px;display:inline-block;transition:transform .3s}
+#qr:hover{transform:rotate(3deg) scale(1.04)}
+#qr img,#qr canvas{display:block}
+.center{text-align:center}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+.linkbox{word-break:break-all;background:var(--chip);padding:10px 12px;border-radius:12px;font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+.hide{display:none}
+#hire{position:relative;z-index:2}
+.rocket{position:fixed;z-index:1;font-size:34px;line-height:1;margin:-17px 0 0 -17px;pointer-events:none;filter:drop-shadow(0 4px 6px #0004)}
+.flyer{background:linear-gradient(160deg,var(--a),var(--b));color:#fff;border-radius:24px;padding:28px 20px;text-align:center}
+.flyer h2{font-size:26px;margin:0 0 4px}
+.flyer p{margin:4px 0}
+.flyer .qrbox{background:#fff;display:inline-block;padding:16px;border-radius:20px;margin:16px 0;box-shadow:0 10px 30px #0004}
+.flyer .qrbox img,.flyer .qrbox canvas{display:block}
+.flyer .url{background:#ffffff26;border-radius:12px;padding:10px 12px;word-break:break-all;font-weight:700;font-size:15px}
+body.flyerview .hero{display:none}
+@media print{.flyer{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tabs,.hero .btn,#share,.noprint{display:none!important}body{background:#fff}.hero{color:#000;background:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="avatar">DV</div>
+    <h1>Daniel Valente <span class="wave">👋</span></h1>
+    <p class="sub" id="headline"></p>
+    <div class="chips" id="chips"></div>
+    <p style="margin:16px 0 0"><button class="btn a noprint" id="hire">📩 Contactarme</button></p>
+  </div>
+
+  <div class="tabs">
+    <a class="tab" id="t-cv" href="#cv">📄 Ver CV</a>
+    <a class="tab" id="t-share" href="#compartir">🚀 Compartir</a>
+    <a class="tab" id="t-flyer" href="#flyer">🖼️ Flyer</a>
+  </div>
+
+  <section id="v-cv">
+    <div class="card"><h2>👤 Perfil</h2><p id="summary"></p></div>
+    <div class="card"><h2>💼 Experiencia</h2><div id="jobs"></div></div>
+    <div class="card"><h2>🧰 Tecnologías y plataformas</h2><div id="skills"></div></div>
+    <div class="card"><h2>💪 Competencias</h2><div id="comps"></div></div>
+    <div class="card"><h2>🎓 Formación e idiomas</h2><div id="edu"></div><div id="langs" style="margin-top:8px"></div></div>
+    <div class="card noprint" id="contacto"><h2>📞 Contacto</h2><div class="row"><a class="btn c" href="https://wa.me/5491166584233" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn a" href="mailto:danieldhvalente@live.com">📧 danieldhvalente@live.com</a><a class="btn" href="https://www.linkedin.com/in/daniel-valente1206" target="_blank" rel="noopener">💼 LinkedIn</a></div><p class="note">📱 11 6658-4233 · Referencias laborales disponibles a pedido.</p></div>
+    <div class="card noprint center"><button class="btn c" onclick="window.print()">🖨️ Guardar como PDF</button></div>
+  </section>
+
+  <section id="v-share" class="hide">
+    <div class="card center">
+      <h2>📱 Escaneá y entrá</h2>
+      <div id="qr"></div>
+      <p class="note">Apuntá la cámara del celular al código</p>
+    </div>
+    <div class="card" id="share">
+      <h2>🔗 Enlace para ingresar</h2>
+      <div class="linkbox" id="link"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="copy">📋 Copiar enlace</button>
+        <button class="btn c" id="native">📤 Compartir…</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>✉️ Enviarlo ahora</h2>
+      <input id="to" placeholder="Email o número de WhatsApp (con código de país)" inputmode="email">
+      <textarea id="msg" rows="4"></textarea>
+      <div class="row">
+        <a class="btn c" id="wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn a" id="mail">📧 Email</a>
+        <a class="btn g" id="li" target="_blank" rel="noopener">💼 LinkedIn</a>
+      </div>
+    </div>
+  </section>
+  <section id="v-flyer" class="hide">
+    <div class="flyer">
+      <p style="font-size:40px">📦🚚✨</p>
+      <p>¿Buscás un profesional de logística?</p>
+      <h2>Daniel Valente</h2>
+      <p>Logística · Operaciones · Distribución · Comex</p>
+      <div class="qrbox"><div id="qr2"></div></div>
+      <p><b>📱 Escaneá el código para ver su CV</b></p>
+      <p style="margin-top:12px">o ingresá a:</p>
+      <div class="url" id="url2"></div>
+    </div>
+    <div class="card noprint">
+      <label class="note" for="flurl">Enlace del QR (cambialo si alojás la web en otro sitio)</label>
+      <input id="flurl" inputmode="url">
+      <div class="row"><button class="btn c" onclick="window.print()">🖨️ Imprimir / guardar flyer en PDF</button></div>
+    </div>
+  </section>
+  <p class="note center noprint">Hecho con ❤️ para ayudar a un compañero a conseguir su próximo desafío.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ✏️ DATOS DEL CV — reemplazar con los datos reales de Daniel
+var CV = {
+  headline: "Logística · Operaciones · Distribución",
+  chips: ["📍 San Fernando, Buenos Aires", "🟢 Abierto a nuevas oportunidades", "📦 +18 años en logística"],
+  summary: "Profesional con trayectoria en logística, distribución y operaciones administrativas en empresas de tecnología y consumo masivo. Experiencia en seguimiento de entregas y trazabilidad de envíos, control de operadores logísticos y courier, comercio exterior (despachos de aduana, documentación aduanera, coordinación con forwarders), control de inventarios, coordinación de almacén, gestión de incidencias y análisis de KPIs/SLA. Orientado a la mejora continua, la organización de procesos y el trabajo colaborativo.",
+  jobs: [
+    {role: "Analista Ssr. de Back Office", company: "NEWSAN S.A.", period: "2023 – dic. 2026", desc: "Seguimiento y control de entregas (demoras, inventario, cambios de dirección, incidencias). Control diario de operadores logísticos y courier, tracking y cumplimiento de KPIs/SLA. Tableros e informes, optimización de última milla, logística inversa y RMAs, seguimiento de NPS y abastecimiento de sorter."},
+    {role: "Coordinador de Warehouse", company: "SONY ARGENTINA", period: "2010 – 2023", desc: "Planificación de líneas de producción (3PL) y coordinación de almacén y abastecimiento. Recepción y control de despachos de aduana y documentación aduanera. KPIs y reportes, inventarios cíclicos y conciliaciones, coordinación con forwarders, marketing y logística, mejora continua (5S)."},
+    {role: "Administrativo de Data Warehousing", company: "ANDREANI", period: "2010", desc: "Carga de datos y preparación de pedidos en sistemas. Gestión de bases operativas y control de personal."},
+    {role: "Operario", company: "SAF S.A. (CLOROX)", period: "2009 – 2010", desc: "Autoelevadores y preparación de pedidos por picking (order picker / checker). Recepción, expedición y control de inventarios."},
+    {role: "Operario", company: "UPS SCS (HP / NOKIA)", period: "2007 – 2008", desc: "Preparación de pedidos, recepción y control de productos para despacho. Tareas administrativas de operación."}
+  ],
+  skills: ["SAP", "Oracle EBS", "WMS", "Radiofrecuencia (RF)", "Magento", "VTEX", "Producteca", "Mercado Libre", "Salesforce", "CyberSource", "Apernet", "Power BI", "Excel intermedio", "Dashboards", "IA generativa", "Outlook", "Google Workspace"],
+  comps: [
+    ["📊 Análisis y control", "KPIs y SLA · Reportes y tableros · Inventarios y diferencias de stock · Trazabilidad de envíos"],
+    ["🚚 Operaciones logísticas", "Almacén · Distribución · Última milla · Logística inversa y RMAs · Comex · Despachos de aduana · Forwarders · Courier · 3PL"],
+    ["✨ Calidad y mejora", "Mejora continua · 5S · Normas ISO · NPS"],
+    ["🦺 Seguridad y equipos", "Autoelevadores · Seguridad e higiene · Primeros auxilios"]
+  ],
+  langs: ["🇬🇧 Inglés A1–A2", "🇧🇷 Portugués A1–A2"],
+  edu: [{title: "Bachiller con orientación en Ciencias Sociales", place: "Colegio Nacional San Isidro", period: "2000"}]
+};
+
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+$("headline").textContent = CV.headline;
+$("chips").innerHTML = CV.chips.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join("");
+$("summary").textContent = CV.summary;
+$("jobs").innerHTML = CV.jobs.map(function(j){return '<div class="job"><b>'+esc(j.role)+' · '+esc(j.company)+'</b><small>'+esc(j.period)+'</small><div>'+esc(j.desc)+'</div></div>'}).join("");
+$("skills").innerHTML = CV.skills.map(function(s){return '<span class="tag">'+esc(s)+'</span>'}).join("");
+$("comps").innerHTML = CV.comps.map(function(c){return '<div class="job"><b>'+esc(c[0])+'</b><div>'+esc(c[1])+'</div></div>'}).join("");
+$("langs").innerHTML = CV.langs.map(function(s){return '<span class="tag">'+esc(s)+'</span>'}).join("");
+$("edu").innerHTML = CV.edu.map(function(e){return '<div class="job"><b>'+esc(e.title)+'</b><small>'+esc(e.place)+' · '+esc(e.period)+'</small></div>'}).join("");
+
+// Enlace limpio (sin hash) para QR y compartir
+var PUBLIC_URL = "https://claude.ai/artifact/5xYcr6Yis3tbTnx1yD8CEL";
+var URL_CV = (location.protocol.indexOf("http") !== 0 || /claude/i.test(location.hostname)) ? PUBLIC_URL : location.href.split("#")[0];
+$("link").textContent = URL_CV;
+var TEXT = "¡Hola! Te comparto el CV de Daniel Valente. Es una persona idónea, inteligente y con ganas de sumar. Mirá su CV acá: " + URL_CV;
+$("msg").value = TEXT;
+
+var Q2 = null;
+function mkqr(id, size, text){
+  try { return new QRCode($(id), {text: text, width: size, height: size, colorDark: "#14213d", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M}); }
+  catch (e) { $(id).innerHTML = '<p class="note">No se pudo generar el QR. Usá el enlace.</p>'; return null; }
+}
+function bare(u){ return u.replace("https://", "").replace("http://", ""); }
+mkqr("qr", 200, URL_CV);
+
+Q2 = mkqr("qr2", 240, URL_CV);
+$("flurl").value = URL_CV; $("url2").textContent = bare(URL_CV);
+$("flurl").addEventListener("input", function(){
+  var u = this.value.trim() || URL_CV;
+  $("url2").textContent = bare(u);
+  if (Q2) Q2.makeCode(u);
+});
+
+function links(){
+  var t = $("msg").value, to = $("to").value.trim();
+  var digits = to.replace(/\D/g, "");
+  $("wa").href = "https://wa.me/" + (to.indexOf("@") < 0 ? digits : "") + "?text=" + encodeURIComponent(t);
+  $("mail").href = "mailto:" + (to.indexOf("@") > 0 ? to : "") + "?subject=" + encodeURIComponent("CV de Daniel Valente") + "&body=" + encodeURIComponent(t);
+  $("li").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(URL_CV);
+}
+$("to").addEventListener("input", links); $("msg").addEventListener("input", links); links();
+
+$("copy").onclick = function(){
+  var b = this;
+  function ok(){b.textContent = "✅ ¡Copiado!"; setTimeout(function(){b.textContent = "📋 Copiar enlace"}, 1800)}
+  try { navigator.clipboard.writeText(URL_CV).then(ok, fallback) } catch (e) { fallback() }
+  function fallback(){var r=document.createRange();r.selectNodeContents($("link"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){}}
+};
+$("native").onclick = function(){
+  if (navigator.share) navigator.share({title: "CV de Daniel Valente", text: "CV de Daniel Valente", url: URL_CV}).catch(function(){});
+  else $("copy").click();
+};
+
+// Vistas por hash
+function route(){
+  var h = location.hash === "#compartir" ? "share" : location.hash === "#flyer" ? "flyer" : "cv";
+  $("v-cv").classList.toggle("hide", h !== "cv");
+  $("v-share").classList.toggle("hide", h !== "share");
+  $("v-flyer").classList.toggle("hide", h !== "flyer");
+  $("t-cv").classList.toggle("on", h === "cv");
+  $("t-share").classList.toggle("on", h === "share");
+  $("t-flyer").classList.toggle("on", h === "flyer");
+  document.body.classList.toggle("flyerview", h === "flyer");
+}
+addEventListener("hashchange", route); route();
+
+// Cohete detrás del botón: sale, vuela en diagonal y desaparece
+$("hire").onclick = function(){
+  var r = this.getBoundingClientRect();
+  var el = document.createElement("div");
+  el.className = "rocket"; el.textContent = "🚀";
+  el.style.left = (r.left + r.width / 2) + "px";
+  el.style.top = (r.top + r.height / 2) + "px";
+  document.body.appendChild(el);
+  var d = Math.max(innerWidth, innerHeight) * 1.2;
+  var a = el.animate([
+    {transform: "translate(0,0) scale(.7)", opacity: 1},
+    {transform: "translate(" + d * 0.5 + "px," + (-d * 0.5) + "px) scale(1.3)", opacity: 1, offset: 0.75},
+    {transform: "translate(" + d + "px," + (-d) + "px) scale(1.6)", opacity: 0}
+  ], {duration: 1800, easing: "ease-in"});
+  a.onfinish = function(){ el.remove(); };
+  setTimeout(function(){
+    if (location.hash) location.hash = "#cv";
+    var c = $("contacto"); if (c) c.scrollIntoView({behavior: "smooth"});
+  }, 700);
+};
+</script>
+</body>
+</html>
